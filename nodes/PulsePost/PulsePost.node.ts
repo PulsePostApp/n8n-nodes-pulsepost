@@ -153,15 +153,8 @@ export class PulsePost implements INodeType {
 					{ name: 'Publish Now', value: 'now', description: 'Publish right away' },
 				],
 				default: 'draft',
+				required: true,
 				displayOptions: { show: { resource: ['post'], operation: ['create'] } },
-			},
-			{
-				displayName: 'Date',
-				name: 'date',
-				type: 'dateTime',
-				default: '',
-				displayOptions: { show: { resource: ['post'], operation: ['create'] } },
-				description: 'When to publish. Leave empty to use the current time.',
 			},
 			{
 				displayName: 'Additional Fields',
@@ -178,6 +171,13 @@ export class PulsePost implements INodeType {
 						typeOptions: { multipleValues: true },
 						default: [],
 						description: 'Follow-up messages posted as replies or a thread under the main post',
+					},
+					{
+						displayName: 'Date',
+						name: 'date',
+						type: 'dateTime',
+						default: '',
+						description: 'When to publish. Leave empty to use the current time.',
 					},
 					{
 						displayName: 'Media URLs',
@@ -223,6 +223,7 @@ export class PulsePost implements INodeType {
 					{ name: 'Group ID', value: 'group' },
 				],
 				default: 'id',
+				required: true,
 				displayOptions: { show: { resource: ['post'], operation: ['delete'] } },
 				description: 'A group holds the same post across several channels',
 			},
@@ -252,14 +253,23 @@ export class PulsePost implements INodeType {
 				displayOptions: { show: { resource: ['post'], operation: ['getAll'] } },
 			},
 			{
-				displayName: 'Channel Name or ID',
-				name: 'channelFilter',
-				type: 'options',
-				typeOptions: { loadOptionsMethod: 'getChannelsWithAll' },
-				default: '',
+				displayName: 'Additional Fields',
+				name: 'getAllFields',
+				type: 'collection',
+				placeholder: 'Add Field',
+				default: {},
 				displayOptions: { show: { resource: ['post'], operation: ['getAll'] } },
-				description:
-					'Only return posts of this channel. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+				options: [
+					{
+						displayName: 'Channel Name or ID',
+						name: 'channelFilter',
+						type: 'options',
+						typeOptions: { loadOptionsMethod: 'getChannelsWithAll' },
+						default: '',
+						description:
+							'Only return posts of this channel. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+					},
+				],
 			},
 			// Channel: findSlot
 			{
@@ -321,7 +331,11 @@ export class PulsePost implements INodeType {
 				} else if (resource === 'media' && operation === 'uploadFromUrl') {
 					response = await uploadFromUrl.call(this, this.getNodeParameter('url', i) as string);
 				} else if (resource === 'post' && operation === 'getAll') {
-					const channel = this.getNodeParameter('channelFilter', i, '') as string;
+					// Older workflows (1.0.x) stored channelFilter at the top level
+					const filters = this.getNodeParameter('getAllFields', i, {}) as IDataObject;
+					const channel =
+						(filters.channelFilter as string) ||
+						(this.getNodeParameter('channelFilter', i, '') as string);
 					let posts = await listPosts.call(
 						this,
 						new Date(this.getNodeParameter('startDate', i) as string),
@@ -344,8 +358,10 @@ export class PulsePost implements INodeType {
 					);
 				} else if (resource === 'post' && operation === 'create') {
 					const channels = this.getNodeParameter('channels', i) as string[];
-					const dateParam = this.getNodeParameter('date', i, '') as string;
 					const extra = this.getNodeParameter('additionalFields', i, {}) as IDataObject;
+					// Date lives in Additional Fields since 1.0.2; fall back to the top-level value of older workflows
+					const dateParam =
+						(extra.date as string) || (this.getNodeParameter('date', i, '') as string);
 					if (!channels.length) {
 						throw new NodeOperationError(this.getNode(), 'Select at least one channel', {
 							itemIndex: i,
