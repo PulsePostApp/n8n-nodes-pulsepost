@@ -2,7 +2,7 @@
 
 Official [PulsePost](https://nindzia.com) node for [n8n](https://n8n.io). Create drafts, schedule posts, or publish right away to all your connected social channels from any n8n workflow.
 
-PulsePost is a social media scheduler: one calendar for X, Threads, Bluesky, Mastodon, YouTube, TikTok, Instagram, Facebook, Pinterest, Tumblr, Telegram, Discord, Slack, Twitch, Kick, Lemmy, Nostr, DEV, LINE, Viber and more.
+PulsePost is a social media scheduler: one calendar for X, Threads, Bluesky, Mastodon, YouTube, TikTok, Instagram, Facebook, Pinterest, Telegram, Discord, Slack, Twitch, Kick, Lemmy, Nostr, DEV, LINE, Viber and more.
 
 ## Installation
 
@@ -47,6 +47,13 @@ Works with both PulsePost API generations. The server is picked from your key au
 ## Compatibility
 
 Tested with n8n 1.x and 2.x. No runtime dependencies.
+
+## Developer Resources
+
+- **Interactive API & MCP Playground:** https://nindzia.com/developers
+- **Remote MCP Docs (Claude, Cursor, Windsurf):** https://nindzia.com/docs/mcp
+- **OpenAPI 3.1 Spec:** https://nindzia.com/openapi.json
+- **60-Second Remote MCP Guide (DEV.to):** https://dev.to/pulsepost/connect-claude-cursor-to-19-social-networks-in-60-seconds-with-remote-mcp-no-local-server-2dpn
 
 ## Support
 
