@@ -53,7 +53,9 @@ Tested with n8n 1.x and 2.x. No runtime dependencies.
 - **Interactive API & MCP Playground:** https://nindzia.com/developers
 - **Remote MCP Docs (Claude, Cursor, Windsurf):** https://nindzia.com/docs/mcp
 - **OpenAPI 3.1 Spec:** https://nindzia.com/openapi.json
+- **n8n Automation Guide (DEV.to):** https://dev.to/pulsepost/automate-19-social-networks-in-n8n-without-per-task-zapier-fees-n8n-nodes-pulsepost-guide-3h67
 - **60-Second Remote MCP Guide (DEV.to):** https://dev.to/pulsepost/connect-claude-cursor-to-19-social-networks-in-60-seconds-with-remote-mcp-no-local-server-2dpn
+- **Guía en Español — Claude, Cursor & n8n (DEV.to):** https://dev.to/pulsepost/como-automatizar-19-redes-sociales-desde-claude-cursor-o-n8n-con-remote-mcp-sin-servidor-local-17oc
 
 ## Support
 
