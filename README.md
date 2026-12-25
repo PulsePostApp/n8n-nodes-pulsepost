@@ -36,6 +36,16 @@ The node is also usable as a tool by the n8n AI Agent node.
 
 Every new article lands in your PulsePost calendar as a draft for review.
 
+## Ready-to-Import Workflow Templates
+
+Import these ready-made JSON workflows directly in n8n (**⋯ Menu → Import from File**):
+
+- [RSS Feed to Multi-Network Scheduled Cross-Post](./templates/01-rss-to-multi-social.json) — Poll any RSS feed, format the post, and schedule across multiple channels.
+- [GitHub Release to Multi-Channel Announcement](./templates/02-github-release-to-social.json) — Turn published GitHub Releases into instant multi-network announcements with changelog thread replies.
+- [Google Sheets Content Calendar to Scheduler](./templates/03-google-sheets-content-calendar.json) — Read `Ready` rows on a 15-minute schedule, queue them in PulsePost, and write back `Scheduled` + post ID.
+
+See [`templates/README.md`](./templates/README.md) for setup notes.
+
 ## Per-network settings
 
 Some networks need extra fields. Pass them in **Provider Settings (JSON)**, for example `{"title":"My video","type":"public"}` for YouTube. See the API docs at https://nindzia.com/connect/n8n.

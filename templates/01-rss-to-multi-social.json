@@ -1,0 +1,126 @@
+{
+  "name": "PulsePost — RSS Feed to Multi-Network Scheduled Cross-Post",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## RSS Feed to Multi-Network Scheduled Cross-Post\n\n1. Set your **RSS Feed URL** in the trigger node.\n2. Open **PulsePost — Schedule Cross-Post**, connect your **PulsePost API** credential, and pick your target channels (X, Threads, Bluesky, Mastodon, Telegram, Discord, etc.).\n3. Activate the workflow. New articles are automatically formatted and scheduled 15 minutes ahead.",
+        "height": 220,
+        "width": 420
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "feedUrl": "https://nindzia.com/rss.xml"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000002",
+      "name": "RSS Feed Trigger",
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst out = [];\nfor (const item of items) {\n  const title = String(item.json.title || '').trim();\n  const link = String(item.json.link || '').trim();\n  const rawSnippet = String(item.json.contentSnippet || item.json.summary || '').replace(/\\s+/g, ' ').trim();\n  const snippet = rawSnippet.length > 140 ? rawSnippet.slice(0, 137) + '...' : rawSnippet;\n  const parts = [title, snippet, link].filter(Boolean);\n  const postText = parts.join('\\n\\n');\n  const scheduledAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();\n  out.push({ json: { title, link, postText, scheduledAt } });\n}\nreturn out;"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000003",
+      "name": "Format Social Post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "post",
+        "operation": "create",
+        "channels": [],
+        "content": "={{ $json.postText }}",
+        "postType": "schedule",
+        "additionalFields": {
+          "date": "={{ $json.scheduledAt }}",
+          "shortLink": false,
+          "tags": [
+            "rss",
+            "crosspost"
+          ]
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000004",
+      "name": "PulsePost — Schedule Cross-Post",
+      "type": "n8n-nodes-pulsepost.pulsePost",
+      "typeVersion": 1,
+      "position": [
+        740,
+        340
+      ],
+      "credentials": {
+        "pulsePostApi": {
+          "id": "REPLACE_WITH_YOUR_PULSEPOST_CREDENTIAL_ID",
+          "name": "PulsePost API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "RSS Feed Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format Social Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Social Post": {
+      "main": [
+        [
+          {
+            "node": "PulsePost — Schedule Cross-Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "pulsepost"
+    },
+    {
+      "name": "rss"
+    },
+    {
+      "name": "social-media"
+    }
+  ]
+}
